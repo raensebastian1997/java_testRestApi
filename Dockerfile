@@ -8,6 +8,7 @@ RUN mvn clean package -DskipTests
 
 # Stage 2: Runtime using Amazon Corretto
 FROM amazoncorretto:17
-VOLUME /tmp
+WORKDIR /app
 COPY --from=builder /app/target/warehouse-management-*.jar app.jar
-ENTRYPOINT ["java","-jar","/app.jar"]
+
+ENTRYPOINT ["java","-jar","app.jar"]
